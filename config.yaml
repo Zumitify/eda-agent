@@ -1,0 +1,24 @@
+budget:
+  max_steps: 8
+  max_wall_clock_s: 300
+  max_total_tokens: 200000
+
+sandbox:
+  cpu_seconds: 30
+  memory_mb: 1024
+  timeout_s: 60
+  allow_imports:
+    - pandas
+    - numpy
+    - scipy
+    - sklearn
+    - matplotlib
+    - seaborn
+    - statsmodels
+
+llm:
+  provider: anthropic
+  model: claude-sonnet-4-6
+  max_tokens: 8192
+
+output_dir: ./runs
