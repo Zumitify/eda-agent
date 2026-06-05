@@ -1,0 +1,58 @@
+# EDA Report
+
+**Goal:** {{ goal }}
+
+## Executive Summary
+
+{{ summary }}
+
+## Findings
+
+{% if not findings %}
+_No findings were produced in this run._
+{% endif %}
+{% for f in findings %}
+### {{ loop.index }}. {{ f.headline }}
+
+**Confidence:** {{ f.confidence }}{% if f.faithfulness_warnings %} ⚠️ _some claimed numbers could not be verified against the analysis output_{% endif %}
+
+{{ f.detail }}
+
+{% if f.supporting_numbers %}
+| Supporting numbers |
+|---|
+{% for n in f.supporting_numbers %}
+| `{{ n }}` |
+{% endfor %}
+{% endif %}
+
+{% for img in chart_map.get(f.hypothesis_id, []) %}
+![chart for {{ f.hypothesis_id }}]({{ img }})
+{% endfor %}
+
+<details>
+<summary>Code that produced this finding</summary>
+
+```python
+{{ f.code }}
+```
+
+</details>
+
+{% endfor %}
+
+## Appendix
+
+### Dataset profile
+
+```
+{{ profile.compact_view() }}
+```
+
+### Run statistics
+
+| Metric | Value |
+|---|---|
+| Steps run | {{ steps_run }} |
+| Wall clock | {{ "%.1f" | format(elapsed_s) }}s |
+| LLM tokens | {{ total_tokens }} |
